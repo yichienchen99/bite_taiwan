@@ -17,7 +17,7 @@ for(const r of [...regionalShops,...museShops]){
  add(b,r.name,type,r.product,r.address.slice(c.length),'依門市公告',area,'朋友長輩同事',p?.[0]||0,p?.[1]||0,r.why,refs.push(r.store)-1)
  if(!p)unlocated.add(i)
  extMeta.set(i,{county:c,district:area,...r})
- pics[b]=thumb[b]='south/'+(r.photo||r.art+'.svg');sources[b]=r.creditURL||r.store
+ pics[b]=thumb[b]='assets/images/south/'+(r.photo||r.art+'.svg');sources[b]=r.creditURL||r.store
 }
 for(let j=unpinned.length-1;j>=0;j--){
  const r=unpinned[j], p=geoStores[r.name], c=cityOfText(r.address)
@@ -26,7 +26,7 @@ for(let j=unpinned.length-1;j>=0;j--){
  const a=countyNorm(streetAddress)
  add(b,r.name,expandedTypeCodes[r.category-1],r.p,a.startsWith(c)?a.slice(c.length):a,'依門市公告',area,'朋友長輩同事',p[0],p[1],r.blurb,refs.push(r.source||p[2])-1)
  extMeta.set(i,{county:c,district:area,id:r.name})
- pics[b]=thumb[b]='south/pastry.svg';textOnly.add(b);sources[b]=p[2]
+ pics[b]=thumb[b]='assets/images/south/pastry.svg';textOnly.add(b);sources[b]=p[2]
  unpinned.splice(j,1)
 }
 const routeCounties={}

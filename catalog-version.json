@@ -1,7 +1,12 @@
 {
   "files": {
+    "index.html": "72eb8ce78b7a2ad967ad64e54afb58cf89c6521b",
     "nation/shops-data.js": "94d5f22f2c95a7b606f2f22e606e6f81c9df566d",
     "south/shops.js": "209b0dce306e4d8cc5e2f3c40b6f32f4585d0009",
-    "index.html": "b40203b2dcc122c35aa7a649cf955fe16c9f6b0e"
+    "i18n/catalog.js": "58c58d4e820e8eb2468dc3543f568deb0161183c",
+    "i18n/geo.js": "85549e5dcce2128789731b29b7913d86ceb2639a",
+    "i18n/layout.css": "dd7295a9a20638002be7cd3f585ca275b6e5ee8d",
+    "i18n/runtime.js": "f5141912b523bdecc046775b06e5848764f1e15f",
+    "i18n/ui.js": "89349e3e071fac8079155ef1af966927f126a14b"
   }
 }

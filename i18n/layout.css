@@ -1,0 +1,24 @@
+#site-language{flex:none;min-width:0;margin-left:0;min-height:40px;padding:7px 10px;border:1px solid #ddc3a3;border-radius:10px;background:#fffaf0;color:#634337;font:600 14px system-ui,sans-serif!important}
+#site-language:focus-visible{outline:2px solid #a83e51;outline-offset:2px}
+html:not([lang^=zh]) header small{letter-spacing:0}
+html:not([lang^=zh]) #cards strong{overflow-wrap:anywhere}
+html[lang=ko] #cards,html[lang=ko] #dlg,html[lang=ja] #cards,html[lang=ja] #dlg{line-break:strict}
+@media(max-width:800px){
+  header #fav{margin-left:auto;max-width:30%;padding:6px;white-space:normal;font-size:12px}
+  #site-language{font-size:12px!important;padding:6px 3px;max-width:24%;min-height:34px}
+  header #mobile{padding:5px;min-width:0;font-size:12px}
+  header svg{width:28px;flex-shrink:0}
+}
+@media(max-width:360px){header b{letter-spacing:.04em;font-size:17px}header svg{width:23px}}
+header .wordmark-local,html:not([lang^=zh]) header .wordmark-zh{display:none}
+html:not([lang^=zh]) header .wordmark-local{display:inline;letter-spacing:0;white-space:nowrap}
+@media(max-width:800px){html:not([lang^=zh]) header .wordmark-local{font-size:17px}}
+@media(max-width:360px){html:not([lang^=zh]) header .wordmark-local{font-size:14px}}
+@media(max-width:800px){
+ header{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-rows:auto auto;align-content:center;gap:6px 4px}
+ header #q{grid-column:1/-1;grid-row:2}
+ header #fav{max-width:none;margin-left:0;min-width:0}
+ header #site-language{max-width:none;justify-self:end}
+ header .wordmark-local{white-space:normal;line-height:1.05}
+ header .wordmark-local:after{content:none}
+}

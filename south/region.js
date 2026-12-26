@@ -3,7 +3,7 @@ const regionNav=document.getElementById('region-nav'), regionView=document.getEl
 const fromHash=()=>({'#tainan':'tainan','#kaohsiung':'kaohsiung','#other-cities':'other'})[location.hash]||'metro'
 const regions={metro:'雙北地圖',tainan:'台南',kaohsiung:'高雄',other:'其他縣市'}
 function placeCard(r){
- const path='south/'+(r.photo||r.art+'.svg'), caption=r.photo?'<a href="'+giftEsc(r.creditURL)+'" target="_blank" rel="noopener noreferrer">'+giftEsc(r.credit)+'</a>':'品類插畫 · 非商品實照'
+ const path='assets/images/south/'+(r.photo||r.art+'.svg'), caption=r.photo?'<a href="'+giftEsc(r.creditURL)+'" target="_blank" rel="noopener noreferrer">'+giftEsc(r.credit)+'</a>':'品類插畫 · 非商品實照'
  const navHref=mapURL(r.name+' '+r.address)
  return '<article class="regional-card"><figure><img loading="lazy" decoding="async" src="'+path+'" alt="'+giftEsc(r.alt||r.kind+'插畫，非商品實照')+'"><figcaption>'+caption+'</figcaption></figure><div class="regional-content"><div class="region-kicker">'+giftEsc(r.district)+' ／ '+giftEsc(r.kind)+'</div><h3>'+giftEsc(r.name)+'</h3><p class="region-product">'+giftEsc(r.product)+'</p><p>'+giftEsc(r.why)+'</p><dl><dt>門市</dt><dd>'+giftEsc(r.address)+'</dd><dt>價格</dt><dd>'+giftEsc(r.price)+'</dd><dt>保存</dt><dd>'+giftEsc(r.life)+'</dd></dl>'+(r.warning?'<p class="catalog-warning">'+giftEsc(r.warning)+'</p>':'')+'<details class="region-gift"><summary>送禮時可以這樣說</summary><p>'+giftEsc(r.gift)+'</p></details><div class="region-links"><a class="region-map" href="'+navHref+'" target="_blank" rel="noopener noreferrer">Google Maps ↗</a><a href="'+giftEsc(r.store)+'" target="_blank" rel="noopener noreferrer">門市來源 ↗</a>'+(r.sku!==r.store?'<a href="'+giftEsc(r.sku)+'" target="_blank" rel="noopener noreferrer">商品資料 ↗</a>':'')+'</div></div></article>'
 }
