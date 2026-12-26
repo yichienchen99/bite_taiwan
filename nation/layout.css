@@ -1,0 +1,14 @@
+.places select[hidden],.places button[hidden]{display:none}
+#county{font-weight:700;background:#fff0df}
+#zoom button#whole{font-size:12px;white-space:nowrap}
+#map #note{max-width:calc(100% - 16px);font-size:10px}
+.national-photo{position:relative;display:inline-block;flex:none;align-self:start}
+.national-photo small{display:block;text-align:center;color:#704532;font-size:11px;line-height:1.25}
+#cards article .national-photo .photo{object-fit:cover}
+#dlg .national-photo .photo{max-width:132px;object-fit:cover}
+#cards .catalog-address{overflow-wrap:anywhere}
+@media(max-width:800px){
+ .places{grid-template-columns:1fr 1fr}
+ .places #county{min-width:0}
+ #map #note{font-size:9px}
+}

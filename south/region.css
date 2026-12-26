@@ -1,0 +1,27 @@
+#region-nav{margin:6px 3% 4px;padding:4px 0;display:flex;flex-wrap:wrap;gap:7px}
+#region-nav a{padding:7px 12px;border:1px solid #e3b692;border-radius:12px;background:#fffaf0;color:#7d4134;font-size:14px}
+#region-nav a[aria-current]{background:#f8d9c5;border-color:#c26860;color:#6e3042}
+.regional-active nav,.regional-active .places,.regional-active main,.regional-active #fav,.regional-active #mobile{display:none!important}
+body:not(.regional-active) main{height:calc(100dvh - 257px)}
+#regional{margin:0 auto;padding:12px 3% 40px;max-width:1320px}
+.regional-active{overflow:auto}
+.region-banner{color:#753b3d;border:2px dashed #e5bea2;border-radius:23px;margin:0 0 20px;padding:14px 18px;background:#fff3df}
+.region-banner h2{margin:3px 0;font-size:29px}.region-banner p{margin:4px 0}.region-banner p:first-child{font-size:11px;letter-spacing:.12em;color:#975c4b}
+.region-banner small{display:block;margin-top:8px;color:#754c3d;font-size:12px}
+.regional-grid,.other-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;align-items:start}
+#regional article.regional-card{display:block;min-width:0;margin:0;padding:0;background:#fffdf7;border:1px solid #ecd4b9;border-radius:17px;overflow:hidden}
+.regional-card figure{margin:0;background:#fff1de}
+.regional-card figure img{display:block;width:100%;height:150px;object-fit:cover}
+.regional-card figure img[src$=".svg"]{object-fit:contain}
+.regional-card figcaption{padding:5px 9px;color:#784838;font-size:11px}
+.regional-card figcaption a{text-decoration:underline;color:inherit}
+.regional-content{padding:12px 14px;overflow-wrap:anywhere}
+.region-kicker{color:#925640;font-size:12px}.regional-content h3{font-size:19px;margin:4px 0}
+.region-product{font-weight:bold;color:#8f3950}
+.regional-content p{margin:5px 0}.regional-content dl{display:grid;grid-template-columns:38px 1fr;gap:5px 7px;font-size:13px}.regional-content dt{font-weight:bold}.regional-content dd{margin:0}
+.region-gift{background:#fff2da;border-radius:8px;padding:6px 8px;margin:8px 0}
+.region-gift summary{cursor:pointer}.region-links{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;font-size:12px}
+.region-links a{color:#833a4b;text-decoration:underline}
+.region-links .region-map{text-decoration:none;background:#f8d7d2;padding:5px 9px;border-radius:10px}
+.obs-missing{display:block;font-size:10px;color:#724933}
+@media(max-width:800px){body:not(.regional-active) main{height:calc(100dvh - 327px)}#region-nav{gap:5px}#region-nav a{padding:6px 8px;font-size:12px}.region-banner h2{font-size:23px}}
