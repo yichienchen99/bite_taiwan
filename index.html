@@ -576,4 +576,53 @@ dlg.innerHTML='<button id="close" onclick="dlg.close()">×</button><div class="r
 if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 $('q').oninput=$('who').onchange=render;$('fav').onclick=()=>{only=!only;if(only){main.classList.add('list');$('mobile').innerText='看地圖'}reset()}
 $('mobile').onclick=()=>{$('mobile').innerText=main.classList.toggle('list')?'看地圖':'看清單';fit()};$('now').onclick=()=>{openOnly=!openOnly;render()};$('pick').innerHTML=newTypes.map((t,i)=>'<option value='+i+'>'+(i?t:'所有品類')+'</option>').join('');window.onresize=fit;render();fit();BiteI18n.start([...data.map(d=>d[0]),...expansion.map(d=>d[0]),...snacks.map(d=>d[0])]);
-</script></html>
+</script>
+<script>
+/* Share a reproducible local browse view. No analytics or personal data. */
+window.addEventListener('load',()=>{
+ const labels={
+  'zh-Hant':['分享目前清單','複製分享連結','請複製下方連結'],
+  en:['Share this view','Link copied','Copy this link'],
+  ja:['この一覧を共有','リンクをコピーしました','リンクをコピーしてください'],
+  ko:['현재 목록 공유','링크가 복사되었습니다','아래 링크를 복사하세요']
+ };
+ const lang=document.getElementById('site-language');
+ const button=document.createElement('button');button.type='button';button.id='share-view';
+ const status=document.createElement('span');status.setAttribute('role','status');status.style.fontSize='12px';
+ document.querySelector('.places').append(button,status);
+ const words=()=>labels[lang.value]||labels['zh-Hant'];
+ const updateLabel=()=>{button.textContent=words()[0];status.textContent=''};
+ updateLabel();lang.addEventListener('change',updateLabel);
+ const valid=(el,value)=>Array.from(el.options).some(o=>o.value===value);
+ const p=new URLSearchParams(location.search);
+ if(p.get('view')==='1'){
+  if(valid(county,p.get('city')||'')){county.value=p.get('city')||'';rail.value='';updateControls();options()}
+  if(valid(rail,p.get('line')||'')){rail.value=p.get('line')||'';options()}
+  const idx=currentAreas.findIndex(x=>x.label===p.get('area'));
+  if(idx>=0)place.value=String(idx+1);
+  if(valid(range,p.get('radius')||''))range.value=p.get('radius');
+  const n=Number(p.get('category'));if(Number.isInteger(n)&&n>=0&&n<newTypes.length)cat=n;
+  const purposeEl=document.getElementById('purpose'),whoEl=document.getElementById('who');
+  if(valid(purposeEl,p.get('purpose')||''))purposeEl.value=p.get('purpose')||'';
+  if(valid(whoEl,p.get('who')||''))whoEl.value=p.get('who')||'';
+  document.getElementById('q').value=(p.get('q')||'').slice(0,100);
+  changeArea();
+ }
+ button.addEventListener('click',async()=>{
+  const u=new URL(location.href);u.search='';u.hash='';
+  const q=u.searchParams;q.set('view','1');
+  if(county.value)q.set('city',county.value);
+  if(rail.value)q.set('line',rail.value);
+  if(area())q.set('area',area().label);
+  if(!range.hidden)q.set('radius',range.value);
+  if(cat)q.set('category',String(cat));
+  const purposeEl=document.getElementById('purpose'),whoEl=document.getElementById('who');
+  if(purposeEl.value)q.set('purpose',purposeEl.value);
+  if(whoEl.value)q.set('who',whoEl.value);
+  const query=document.getElementById('q').value.trim();if(query)q.set('q',query.slice(0,100));
+  try{await navigator.clipboard.writeText(u.href);status.textContent=words()[1]}
+  catch{window.prompt(words()[2],u.href)}
+ });
+});
+</script>
+</html>
