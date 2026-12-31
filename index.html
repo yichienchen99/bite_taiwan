@@ -610,7 +610,7 @@ window.addEventListener('load',()=>{
  }
  button.addEventListener('click',async()=>{
   const u=new URL(location.href);u.search='';u.hash='';
-  const q=u.searchParams;q.set('view','1');
+  const q=u.searchParams;q.set('view','1');if(lang.value!=='zh-Hant')q.set('lang',lang.value);
   if(county.value)q.set('city',county.value);
   if(rail.value)q.set('line',rail.value);
   if(area())q.set('area',area().label);
@@ -623,6 +623,34 @@ window.addEventListener('load',()=>{
   try{await navigator.clipboard.writeText(u.href);status.textContent=words()[1]}
   catch{window.prompt(words()[2],u.href)}
  });
+});
+</script>
+
+<script>
+window.addEventListener('load',()=>{
+ const words={
+  'zh-Hant':['快速挑選','送長輩／商務','海外候選（先查檢疫）','台南老店'],
+  en:['Quick picks','For elders / business','Travel candidates (check rules)','Tainan traditional shops'],
+  ja:['かんたん検索','年配の方・ビジネス向け','海外向け候補（規制を確認）','台南の老舗'],
+  ko:['빠른 선택','어르신·비즈니스 선물','해외 반출 후보(규정 확인)','타이난 오래된 가게']
+ };
+ const lang=document.getElementById('site-language');
+ const box=document.createElement('details');box.className='catalog-note';
+ const title=document.createElement('summary');box.append(title);
+ const row=document.createElement('div');row.className='row';box.append(row);
+ const buttons=[0,1,2].map(k=>{
+  const b=document.createElement('button');b.type='button';row.append(b);
+  b.addEventListener('click',()=>{
+   county.value='';rail.value='';updateControls();options();reset();
+   if(k===0)purpose.value='senior';
+   if(k===1)purpose.value='travel';
+   if(k===2){county.value='台南市';updateControls();options();cat=6}
+   changeArea();
+   if(window.matchMedia('(max-width:800px)').matches){main.classList.add('list');document.getElementById('mobile').innerText='看地圖'}
+  });return b;
+ });
+ const update=()=>{const t=words[lang.value]||words['zh-Hant'];title.textContent=t[0];buttons.forEach((b,i)=>b.textContent=t[i+1])};
+ document.getElementById('title').after(box);update();lang.addEventListener('change',update);
 });
 </script>
 </html>
